@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -43,8 +42,8 @@
       pointer-events: none;
       position: absolute;
     }
-    .dots { display: flex; justify-content: center; gap: 14px; margin: 20px 0; }
-    .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--primary); transition: 0.2s; }
+    .dots { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--primary); transition: 0.2s; }
     .dot.filled { background: var(--primary); transform: scale(1.2); box-shadow: 0 0 10px var(--primary); }
     .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 260px; margin: 0 auto; }
     .key {
@@ -189,27 +188,32 @@
     <source src="song.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- หน้า 1: ใส่รหัสผ่าน -->
+  <!-- หน้า 1: ใส่รหัสผ่าน 6 หลัก (582008) -->
   <div id="lockScreen">
     <div style="font-size: 2.5rem;">🔒❤️</div>
     <h2 style="color: #d6336c; margin: 8px 0 4px;">ใส่รหัสผ่านก่อนนะเบ้บ</h2>
-    <p style="font-size: 0.85rem; color: #777; margin: 0;">คำใบ้: วันเกิดเค้าเอง (วัน/เดือน 4 หลัก)</p>
+    <p style="font-size: 0.85rem; color: #777; margin: 0;">คำใบ้: วันเกิดเค้าเอง (6 หลัก)</p>
     <div class="dots" id="dots">
-      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
     </div>
     <div class="keypad">
-      <button class="key" onclick="pressKey('1')">1</button>
-      <button class="key" onclick="pressKey('2')">2</button>
-      <button class="key" onclick="pressKey('3')">3</button>
-      <button class="key" onclick="pressKey('4')">4</button>
-      <button class="key" onclick="pressKey('5')">5</button>
-      <button class="key" onclick="pressKey('6')">6</button>
-      <button class="key" onclick="pressKey('7')">7</button>
-      <button class="key" onclick="pressKey('8')">8</button>
-      <button class="key" onclick="pressKey('9')">9</button>
-      <button class="key" style="font-size: 0.9rem;" onclick="clearKey()">ลบ</button>
-      <button class="key" onclick="pressKey('0')">0</button>
-      <button class="key" style="font-size: 0.9rem;" onclick="hintKey()">ใบ้?</button>
+      <button type="button" class="key" onclick="pressKey('1')">1</button>
+      <button type="button" class="key" onclick="pressKey('2')">2</button>
+      <button type="button" class="key" onclick="pressKey('3')">3</button>
+      <button type="button" class="key" onclick="pressKey('4')">4</button>
+      <button type="button" class="key" onclick="pressKey('5')">5</button>
+      <button type="button" class="key" onclick="pressKey('6')">6</button>
+      <button type="button" class="key" onclick="pressKey('7')">7</button>
+      <button type="button" class="key" onclick="pressKey('8')">8</button>
+      <button type="button" class="key" onclick="pressKey('9')">9</button>
+      <button type="button" class="key" style="font-size: 0.9rem;" onclick="clearKey()">ลบ</button>
+      <button type="button" class="key" onclick="pressKey('0')">0</button>
+      <button type="button" class="key" style="font-size: 0.9rem;" onclick="hintKey()">ใบ้?</button>
     </div>
   </div>
 
@@ -223,7 +227,7 @@
           <div style="font-size: 0.7rem; color: #888;" id="musicStatus">แตะปุ่มขวาเพื่อเปิดเพลง</div>
         </div>
       </div>
-      <button class="btn btn-primary" style="padding: 6px 14px; font-size: 0.8rem;" onclick="toggleMusic()" id="musicBtn">▶️ เล่น</button>
+      <button type="button" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.8rem;" onclick="toggleMusic()" id="musicBtn">▶️ เล่น</button>
     </div>
 
     <div class="glass-card">
@@ -259,9 +263,3 @@
     <div class="glass-card">
       <h3 style="color: #d6336c; margin: 0;">💊 แคปซูลความในใจ</h3>
       <p style="font-size: 0.8rem; color: #777; margin: 4px 0;">กดสุ่มดูว่าทำไมเค้าถึงรักเบ้บ</p>
-      <div class="reason-box" id="reasonBox">กดปุ่มด้านล่างเพื่อเปิดแคปซูล ✨</div>
-      <button class="btn btn-primary" onclick="randomReason()">🎲 สุ่มเหตุผลที่รักเบ้บ</button>
-    </div>
-
-    <div class="glass-card">
-      <h3 id="question" style="color: #333; margin: 0;">เบ้บสัญญาได้ไหมว่าจะอยู่ด้วยกันไปนานๆ? 🥺</h3>
