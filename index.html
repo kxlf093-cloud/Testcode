@@ -6,176 +6,75 @@
   <title>For Babe ❤️</title>
   <link href="https://googleapis.com" rel="stylesheet" />
   <style>
-    :root {
-      --primary: #ff4d6d;
-      --secondary: #ff8fa3;
-      --dark: #590d22;
-    }
+    :root { --primary: #ff4d6d; --secondary: #ff8fa3; --dark: #590d22; }
     * { box-sizing: border-box; font-family: 'Kanit', sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      min-height: 100vh;
+      margin: 0; min-height: 100vh;
       background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 50%, #ffb3c1 100%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      overflow-x: hidden;
-      color: #333;
+      display: flex; justify-content: center; align-items: center;
+      padding: 16px; overflow-x: hidden; color: #333;
     }
-
-    /* 1. หน้าจอล็อกรหัสผ่าน */
     #lockScreen {
-      background: rgba(255, 255, 255, 0.95);
-      width: 100%;
-      max-width: 380px;
-      border-radius: 28px;
-      padding: 30px 24px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(255, 77, 109, 0.25);
-      z-index: 10;
-      transition: all 0.5s ease;
+      background: rgba(255, 255, 255, 0.95); width: 100%; max-width: 380px;
+      border-radius: 28px; padding: 30px 24px; text-align: center;
+      box-shadow: 0 20px 50px rgba(255, 77, 109, 0.25); z-index: 10; transition: all 0.5s ease;
     }
-    #lockScreen.unlocked {
-      opacity: 0;
-      transform: scale(1.1);
-      pointer-events: none;
-      position: absolute;
-    }
+    #lockScreen.unlocked { opacity: 0; transform: scale(1.1); pointer-events: none; position: absolute; }
     .dots { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
     .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--primary); transition: 0.2s; }
     .dot.filled { background: var(--primary); transform: scale(1.2); box-shadow: 0 0 10px var(--primary); }
     .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 260px; margin: 0 auto; }
     .key {
-      background: #fff0f3;
-      border: none;
-      height: 60px;
-      border-radius: 50%;
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--dark);
-      cursor: pointer;
+      background: #fff0f3; border: none; height: 60px; border-radius: 50%;
+      font-size: 1.4rem; font-weight: 600; color: var(--dark); cursor: pointer;
     }
     .key:active { background: var(--primary); color: white; transform: scale(0.92); }
     .shake { animation: shake 0.4s; }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-10px); }
-      75% { transform: translateX(10px); }
-    }
-
-    /* 2. หน้าหลัก */
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
     #mainContent { display: none; width: 100%; max-width: 430px; z-index: 5; animation: popIn 0.7s ease; }
     @keyframes popIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
     .glass-card {
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 26px;
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 35px rgba(214, 51, 108, 0.15);
-      text-align: center;
+      background: rgba(255, 255, 255, 0.95); border-radius: 26px; padding: 22px;
+      margin-bottom: 16px; box-shadow: 0 12px 35px rgba(214, 51, 108, 0.15); text-align: center;
     }
-
-    /* แถบเล่นเพลง */
     .music-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.95);
-      padding: 10px 16px;
-      border-radius: 50px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 20px rgba(214, 51, 108, 0.12);
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255, 255, 255, 0.95); padding: 10px 16px; border-radius: 50px;
+      margin-bottom: 16px; box-shadow: 0 8px 20px rgba(214, 51, 108, 0.12);
     }
     .disc {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+      width: 36px; height: 36px; border-radius: 50%;
       background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
+      display: flex; align-items: center; justify-content: center; color: white;
     }
     .disc.spinning { animation: spin 4s linear infinite; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
-
-    /* ตัวนับเวลา */
     .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-    .time-box {
-      background: linear-gradient(180deg, #ff4d6d 0%, #c9184a 100%);
-      color: white;
-      padding: 10px 4px;
-      border-radius: 14px;
-    }
+    .time-box { background: linear-gradient(180deg, #ff4d6d 0%, #c9184a 100%); color: white; padding: 10px 4px; border-radius: 14px; }
     .time-num { font-size: 1.3rem; font-weight: 700; display: block; line-height: 1.1; }
     .time-unit { font-size: 0.7rem; opacity: 0.9; }
-
-    /* รูปคู่ 3D */
     .photo-wrapper { perspective: 1000px; margin: 14px 0; }
     .photo-3d {
-      width: 100%;
-      height: 320px;
-      border-radius: 20px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-      transition: transform 0.1s ease-out;
-      background: #ffe5ec;
+      width: 100%; height: 320px; border-radius: 20px; overflow: hidden; position: relative;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2); transition: transform 0.1s ease-out; background: #ffe5ec;
     }
     .photo-3d img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
     .photo-badge {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0, 0, 0, 0.55);
-      color: white;
-      padding: 6px 14px;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      white-space: nowrap;
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.55); color: white; padding: 6px 14px;
+      border-radius: 50px; font-size: 0.8rem; white-space: nowrap;
     }
-
-    /* ซองจดหมาย */
-    .envelope {
-      background: #ff758f;
-      border-radius: 18px;
-      padding: 20px;
-      color: white;
-      cursor: pointer;
-      transition: 0.4s;
-    }
+    .envelope { background: #ff758f; border-radius: 18px; padding: 20px; color: white; cursor: pointer; transition: 0.4s; }
     .envelope.open { background: #fff8f9; color: #333; border: 2px dashed #ff4d6d; cursor: default; }
     .letter-text { display: none; text-align: left; font-size: 0.95rem; line-height: 1.7; }
     .envelope.open .letter-text { display: block; }
     .envelope.open .envelope-cover { display: none; }
-
-    /* แคปซูลสุ่มเหตุผล */
     .reason-box {
-      background: #fff0f3;
-      border-radius: 16px;
-      padding: 14px;
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 500;
-      color: #c9184a;
-      margin: 12px 0;
-      border: 1px solid #ffccd5;
+      background: #fff0f3; border-radius: 16px; padding: 14px; min-height: 64px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 500; color: #c9184a; margin: 12px 0; border: 1px solid #ffccd5;
     }
-
-    /* ปุ่ม & ปุ่มกดหนี */
-    .btn {
-      border: none;
-      padding: 12px 22px;
-      border-radius: 50px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .btn { border: none; padding: 12px 22px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
     .btn-primary { background: linear-gradient(45deg, #ff4d6d, #ff758f); color: white; }
     .game-area { display: flex; justify-content: center; gap: 14px; margin-top: 16px; min-height: 54px; position: relative; }
     #noBtn { background: #e9ecef; color: #495057; z-index: 999; }
@@ -183,23 +82,15 @@
   </style>
 </head>
 <body>
+  <audio id="bgMusic" loop><source src="song.mp3" type="audio/mpeg" /></audio>
 
-  <audio id="bgMusic" loop>
-    <source src="song.mp3" type="audio/mpeg" />
-  </audio>
-
-  <!-- หน้า 1: ใส่รหัสผ่าน 6 หลัก (582008) -->
   <div id="lockScreen">
     <div style="font-size: 2.5rem;">🔒❤️</div>
     <h2 style="color: #d6336c; margin: 8px 0 4px;">ใส่รหัสผ่านก่อนนะเบ้บ</h2>
     <p style="font-size: 0.85rem; color: #777; margin: 0;">คำใบ้: วันเกิดเค้าเอง (6 หลัก)</p>
     <div class="dots" id="dots">
-      <div class="dot"></div>
-      <div class="dot"></div>
-      <div class="dot"></div>
-      <div class="dot"></div>
-      <div class="dot"></div>
-      <div class="dot"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
     </div>
     <div class="keypad">
       <button type="button" class="key" onclick="pressKey('1')">1</button>
@@ -217,7 +108,6 @@
     </div>
   </div>
 
-  <!-- หน้า 2: เนื้อหาหลัก -->
   <div id="mainContent">
     <div class="music-bar">
       <div style="display: flex; align-items: center; gap: 10px;">
@@ -239,7 +129,6 @@
         <div class="time-box"><span class="time-num" id="m">00</span><span class="time-unit">นาที</span></div>
         <div class="time-box"><span class="time-num" id="s">00</span><span class="time-unit">วินาที</span></div>
       </div>
-
       <div class="photo-wrapper">
         <div class="photo-3d" id="photoCard">
           <img src="love.jpg" alt="Our Photo" onerror="this.src='https://unsplash.com'" />
@@ -263,3 +152,23 @@
     <div class="glass-card">
       <h3 style="color: #d6336c; margin: 0;">💊 แคปซูลความในใจ</h3>
       <p style="font-size: 0.8rem; color: #777; margin: 4px 0;">กดสุ่มดูว่าทำไมเค้าถึงรักเบ้บ</p>
+      <div class="reason-box" id="reasonBox">กดปุ่มด้านล่างเพื่อเปิดแคปซูล ✨</div>
+      <button type="button" class="btn btn-primary" id="reasonBtn">🎲 สุ่มเหตุผลที่รักเบ้บ</button>
+    </div>
+
+    <div class="glass-card">
+      <h3 id="question" style="color: #333; margin: 0;">เบ้บสัญญาได้ไหมว่าจะอยู่ด้วยกันไปนานๆ? 🥺</h3>
+      <div class="game-area">
+        <button type="button" class="btn btn-primary" id="yesBtn">สัญญาที่สุด ❤️รักเบ้บ</button>
+        <button type="button" id="noBtn" class="btn">ไม่เอา 😜</button>
+      </div>
+      <p id="finalMessage" style="display: none; color: #d6336c; font-weight: 600; margin-top: 16px;">
+        เย้! แคปหน้าจอนี้ส่งมาให้เค้าดูด้วยนะเบ้บ 🥰💖
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const PASSCODE = "582008";
+    let currentInput = "";
+    function pressKey(num) {
